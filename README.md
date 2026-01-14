@@ -1,36 +1,61 @@
-# OnRCon 🧅
-**Onion Reconnaissance Tool (Tor-based OSINT)**
+# 🧅 OnRCon — Onion Reconnaissance Tool
 
-OnRCon is a passive + safe active reconnaissance tool designed for analyzing
-public Tor (.onion) services. It focuses on metadata, privacy posture, session
-handling, and structural intelligence without exploitation.
+**OnRCon** is a Python-based **Tor-enabled reconnaissance framework** designed for **OSINT, threat intelligence, and defensive security research** on public `.onion` services.
 
----
+It performs **passive and safe active reconnaissance** over the Tor network, extracting technical, behavioral, and security-relevant metadata **without exploiting or damaging targets**.
 
-## 🔍 Features
-- Tor routing with identity rotation
-- HTTP header fingerprinting
-- Cookie & session analysis
-- Protocol support detection (HTTP/HTTPS)
-- Content fingerprinting
-- robots.txt & security.txt checks
-- Internal/external link mapping
-- OSINT leakage detection (emails, PGP)
-- Auto-generated recon summary
-- Optional JSON output display
+> ⚠️ **Disclaimer:**  
+> This tool is intended **strictly for educational, research, and defensive security purposes**.  
+> Users are responsible for complying with all applicable laws and ethical guidelines.
 
 ---
 
-## ⚙️ Requirements
-- Tor service running
-- Python 3.9+
-- Kali Linux / Linux recommended
+## 🚀 Key Features
+
+### 🔐 Tor Integration
+- Routes all traffic via Tor (`SOCKS5 127.0.0.1:9050`)
+- Supports **Tor identity rotation** via `stem` ControlPort (9051)
+
+### 🔍 Reconnaissance Capabilities
+- HTTP status & response latency
+- Server & security headers
+- Page title & metadata
+- Internal vs external link mapping
+- Email & PGP key discovery
+- Cookie metadata capture (safe, non-intrusive)
+- Protocol support detection (HTTP / HTTPS)
+- Optional resource probing:
+  - `/robots.txt`
+  - `/.well-known/security.txt`
+- Favicon hashing (basic fingerprinting)
+- Content fingerprinting (size, compression, ETag)
+
+### 📊 Intelligence-Oriented Output
+- Structured **JSON output**
+- Auto-generated **human-readable recon summary**
+- Optional interactive display of recon output
 
 ---
 
-## 📦 Installation
+## 🧠 Why OnRCon?
 
+Unlike generic crawlers, **OnRCon is built with a threat-intel mindset**:
+
+- Designed for **Dark Web analysis**
+- Focused on **metadata, posture, and exposure**
+- Avoids exploitation and brute-force behavior
+- Suitable for:
+  - SOC analysts
+  - Threat intelligence teams
+  - Cybersecurity researchers
+  - Students & professionals building portfolios
+
+---
+
+## 🛠️ Installation
+
+### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/OnRCon.git
+git clone https://github.com/satyanarayanac/OnRCon.git
 cd OnRCon
-pip install -r requirements.txt
+
